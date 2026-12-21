@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}{% block title %}Dashboard{% endblock %}{% block content %}<div class="top"><div><h1>Dashboard</h1><p>Overview of your college timetable system</p></div><a class="btn" href="{{ url_for('generate_page') }}">&#9889; Generate Timetable</a></div>
+<div class="grid g4" style="margin-bottom:20px">
+<div class="stat s1"><div class="ic">&#128105;&#8205;&#127979;</div><div><b>{{ total_teachers }}</b><span>Teachers</span></div></div>
+<div class="stat s2"><div class="ic">&#128218;</div><div><b>{{ total_subjects }}</b><span>Subjects</span></div></div>
+<div class="stat s3"><div class="ic">&#127979;</div><div><b>{{ total_rooms }}</b><span>Rooms</span></div></div>
+<div class="stat s4"><div class="ic">&#128101;</div><div><b>{{ total_classes }}</b><span>Classes</span></div></div>
+<div class="stat s5"><div class="ic">&#128197;</div><div><b>{{ total_lectures }}</b><span>Lectures</span></div></div></div>
+<div class="card"><h3>Recent timetable</h3>{% if recent_timetable %}{{ m.rows(recent_timetable) }}{% else %}{{ m.empty('No timetable yet. Click Generate Timetable.') }}{% endif %}</div>{% endblock %}

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Timetable{% endblock %} | College Timetable</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<button class="menu">&#9776;</button>
+{% set ep = request.endpoint or '' %}
+<nav class="side"><div class="brand">&#127891; Timetable Pro</div>
+<small>Overview</small>
+<a href="{{ url_for('dashboard') }}" class="{{ 'on' if ep=='dashboard' }}">&#127968; Dashboard</a>
+<a href="{{ url_for('live_classes') }}" class="{{ 'on' if ep=='live_classes' }}">&#128308; Live Classes</a>
+<small>Manage</small>
+<a href="{{ url_for('teachers') }}" class="{{ 'on' if ep in ('teachers','edit_teacher') }}">&#128105;&#8205;&#127979; Teachers</a>
+<a href="{{ url_for('subjects') }}" class="{{ 'on' if ep=='subjects' }}">&#128218; Subjects</a>
+<a href="{{ url_for('rooms') }}" class="{{ 'on' if ep in ('rooms','edit_room') }}">&#127979; Rooms &amp; Labs</a>
+<a href="{{ url_for('classes') }}" class="{{ 'on' if ep in ('classes','edit_class','class_subjects') }}">&#128101; Classes</a>
+<small>Timetable</small>
+<a href="{{ url_for('generate_page') }}" class="{{ 'on' if ep=='generate_page' }}">&#9889; Generate</a>
+<a href="{{ url_for('view_timetable') }}" class="{{ 'on' if ep=='view_timetable' }}">&#128197; Full Timetable</a>
+<a href="{{ url_for('class_timetable') }}" class="{{ 'on' if ep=='class_timetable' }}">&#128203; Class View</a>
+<a href="{{ url_for('teacher_timetable') }}" class="{{ 'on' if ep=='teacher_timetable' }}">&#128100; Teacher View</a>
+<a href="{{ url_for('subject_timetable') }}" class="{{ 'on' if ep=='subject_timetable' }}">&#128214; Subject View</a>
+<small>System</small>
+<a href="{{ url_for('schedule_settings_page') }}" class="{{ 'on' if ep=='schedule_settings_page' }}">&#9881; Settings</a>
+<a href="{{ url_for('admin_accounts') }}" class="{{ 'on' if ep=='admin_accounts' }}">&#128273; Teacher Accounts</a>
+<a href="{{ url_for('admin_logout') }}">&#128682; Logout</a>
+<a href="#" onclick="toggleTheme();return false">&#127769; Dark / Light</a>
+</nav>
+<div class="toasts">{% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="toast {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}</div>
+<div class="ov"><div class="sp"></div>Generating clash-free timetable...</div>
+<main class="main">{% block content %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

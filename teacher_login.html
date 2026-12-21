@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher Login</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<div class="toasts">{% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="toast {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}</div>
+<div class="login"><div class="card"><h2 style="margin-top:0">&#127891; Teacher Portal</h2><p style="color:var(--mut)">Login to see your today and weekly timetable</p>
+<form method="post" class="form" style="grid-template-columns:1fr"><div><label>Username</label><input name="username" list="u" required autofocus><datalist id="u">{% for t in teachers %}<option value="{{ t['username'] }}">{% endfor %}</datalist></div>
+<div><label>Password</label><input type="password" name="password" required></div><button class="btn">Login</button></form>
+<p style="font-size:.8rem;color:var(--mut)">Ask your admin for username and password.</p><a href="{{ url_for('admin_login') }}">Admin login &rarr;</a></div></div><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

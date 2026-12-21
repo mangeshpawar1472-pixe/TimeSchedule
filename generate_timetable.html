@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}{% block title %}Generate Timetable{% endblock %}{% block content %}<div class="top"><div><h1>Generate Timetable</h1><p>Automatic, clash-free scheduling using your settings</p></div></div>
+<div class="grid g4" style="margin-bottom:20px">
+<div class="stat s1"><div class="ic">&#128101;</div><div><b>{{ classes|length }}</b><span>Classes</span></div></div>
+<div class="stat s2"><div class="ic">&#128105;&#8205;&#127979;</div><div><b>{{ teachers|length }}</b><span>Teachers</span></div></div>
+<div class="stat s3"><div class="ic">&#127979;</div><div><b>{{ rooms|length }}</b><span>Rooms</span></div></div>
+<div class="stat s4"><div class="ic">&#128218;</div><div><b>{{ subjects|length }}</b><span>Subjects</span></div></div></div>
+<div class="card"><h3>Rules applied</h3><ul style="line-height:1.9;color:var(--mut)"><li>No teacher, room or class clashes</li><li>Each subject once per day per class</li><li>[P] subjects only in Computer Labs; one lab per practical subject at a time</li><li>College timing, break and days come from <a href="{{ url_for('schedule_settings_page') }}">Settings</a></li></ul>
+<form method="post" action="{{ url_for('generate_timetable') }}" data-loading><button class="btn">&#9889; Generate Timetable</button></form></div>{% endblock %}

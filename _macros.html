@@ -1,0 +1,13 @@
+{% macro grid(rows) %}
+{% set days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] %}
+{% set slots = [] %}{% for r in rows %}{% set k = r['start_time'] ~ ' - ' ~ r['end_time'] %}{% if k not in slots %}{% set _ = slots.append(k) %}{% endif %}{% endfor %}
+<div class="tw"><table class="tt"><thead><tr><th>Time</th>{% for d in days %}<th>{{ d[:3] }}</th>{% endfor %}</tr></thead><tbody>
+{% for s in slots|sort %}<tr><th>{{ s }}</th>{% for d in days %}<td>{% for r in rows %}{% if r['day']==d and (r['start_time'] ~ ' - ' ~ r['end_time'])==s %}<div class="cell {{ 'lab' if '[p]' in r['subject']|lower }}"><b>{{ r['subject'] }}</b>{{ r['class_name'] }}<br>{{ r['teacher'] }}<br>&#127970; {{ r['room'] }}</div>{% endif %}{% endfor %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+{% endmacro %}
+{% macro rows(timetable) %}
+<div class="tw"><table><thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Subject</th><th>Teacher</th><th>Room</th></tr></thead><tbody>
+{% for r in timetable %}<tr><td>{{ r['day'] }}</td><td>{{ r['start_time'] }} - {{ r['end_time'] }}</td><td>{{ r['class_name'] }}</td><td>{{ r['subject'] }}{% if '[p]' in r['subject']|lower %} <span class="badge b-lab">Lab</span>{% endif %}</td><td>{{ r['teacher'] }}</td><td>{{ r['room'] }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endmacro %}
+{% macro empty(msg) %}<div class="empty"><div class="e">&#128237;</div>{{ msg }}</div>{% endmacro %}
